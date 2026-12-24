@@ -1,0 +1,305 @@
+[{
+
+    // rotation= [axis, "direction", "value", "ratio"]
+    // axis: 0=pitch, 1=roll, 2=yaw
+    // directions: right, dir, up, left, back, down
+    
+    // Mechanical properties
+    "mass": 90, // kg
+    "dragFactor": 0.4,
+    
+	"com": [0, 0, 0],
+	
+    // engines general
+    "zeroRPMAltitude": 24000, // 11500 feet operating ceiling
+    "minRPM": 1000,
+    "maxRPM": 6000,
+    "driveRatio": 0.25,
+    "engineInertia": 1,
+    
+    "startAltitude": 0.8, //0.8
+	"startTilt": 0,
+    "minimumSpeed": 15,	
+	
+    "parts": [
+    
+	// body	
+	{
+        "name": "body",
+        "type": "frame",
+        "model": "canopy.glb",
+		"position": [0, 0, 0],		
+		// collision points
+        "collisionPoints": [
+			[0, 0, -0.4] // feet
+		]
+    },
+    
+    // canopy
+    {
+        "name": "canopy",
+        "type": "canopy",
+		"position": [0, 0, 0],		
+		// collision points
+        "collisionPoints": [
+			[0, 1, 8.6], // canopy top
+			[-5.5, -0.5, 5], // left wingtip
+			[5.5, 0.5, 5] // right wingtip
+		]    
+    },
+    
+ 	// lines drag
+    {
+        "name": "lines",
+        "type": "airfoil",
+		"dragFactor": 0.4,
+		"liftFactor": 0,
+       	"position": [0, 0, 2],
+		"rotation": [0, 0, 0],
+        "forceDirection": "Y",
+		"points": {
+			"forceSourcePoint": [0, 0, 0]
+		}
+	},
+	
+	 // airfoils	 
+
+	 // Left wing	
+    {
+        "name": "leftwing",
+        "type": "airfoil",
+		"area": 15,
+       	"position": [-3, -0.2, 8],
+		"rotation": [-5, 15, 0],
+        "forceDirection": "Z", //z
+		"points": {
+			"forceSourcePoint": [0, 0, 0]
+		},
+        "animations": [
+        	{"type": "translate", "axis": [1,0,0], "value": "roll", "ratio": -0.5},
+        	{"type": "rotate", "axis": "X", "value": "pitch", "ratio": -3, "max": 0.001}
+        ],	
+        "stalls": true
+    },
+    
+	 // Right wing	
+    {
+        "name": "rightwing",
+        "type": "airfoil",
+		"area": 15,
+       	"position": [3, -0.2, 8],
+		"rotation": [-5, -15, 0],
+        "forceDirection": "Z", //z
+		"points": {
+			"forceSourcePoint": [0, 0, 0]
+		},
+        "animations": [
+        	{"type": "translate", "axis": [1,0,0], "value": "roll", "ratio": -0.5},
+        	{"type": "rotate", "axis": "X", "value": "pitch", "ratio": -3, "max": 0.001}
+        ],	
+        "stalls": true
+    },    
+	 
+	 // Left stab	
+    {
+        "name": "leftstab",
+        "type": "airfoil",
+		"area": 2,
+       	"position": [-5, -1, 5],
+		"rotation": [0, 0, -5],
+        "forceDirection": "X", //z
+		"points": {
+			"forceSourcePoint": [0, 0, 0]
+		}
+    },
+	
+	// Right stab
+    {
+        "name": "rightstab",
+        "type": "airfoil",
+		"area": 2,		
+		"position": [5, -1, 5],
+		"rotation": [0, 0, 5],
+		"forceDirection": "X", //z
+		"points": {	        
+	        "forceSourcePoint": [0, 0, 0]
+		}     
+    },
+
+    	// left brake
+    {
+        "name": "leftbrake",
+        "type": "airfoil",
+        "liftFactor": 0,
+        "dragFactor": 1,
+		"position": [-5, -1.2, 7],
+		"rotation": [0, 0, 0],
+        "forceDirection": "Z", //z
+		"points": {
+	        "forceSourcePoint": [0, 0, 0]
+		},
+        "animations": [
+
+        	{"type": "rotate", "axis": "X", "value": "roll", "ratio": 90, "max": -0.001},
+        	{"type": "rotate", "axis": "X", "value": "pitch", "ratio": -90, "min": -0.001}        	
+        ]
+    }, 
+	
+	// right brake
+    {
+        "name": "rightbrake",
+        "type": "airfoil",
+        "liftFactor": 0,
+        "dragFactor": 1,
+		"position": [5, -1.2, 7],
+		"rotation": [0, 0, 0],
+        "forceDirection": "Z", //z
+		"points": {
+			"forceSourcePoint": [0, 0, 0]
+		},
+        "animations": [
+        	{"type": "rotate", "axis": "X", "value": "roll", "ratio": -90, "min": -0.001},
+        	{"type": "rotate", "axis": "X", "value": "pitch", "ratio": -90, "min": -0.001}
+        ]
+    },
+    
+    // pilot
+    {
+        "name": "pilot",
+        "type": "frame",
+        "model": "pilot.glb",
+		"position": [0, 0, 0],		
+        "animations": [
+        	{"type": "rotate", "axis": "Y", "value": "roll", "ratio": -15},
+        	{"type": "rotate", "axis": "X", "value": "pitch", "ratio": -10},
+        	{"type": "rotate", "axis": "Z", "value": "roll", "ratio": 15}     	
+        ]
+    },    
+
+    {
+        "name": "armright",
+        "type": "frame",
+        "parent": "pilot",
+        "model": "armright.glb",
+		"position": [0.15, -0.17, 0.28],
+		"rotation": [0, 40, 30],		
+        "animations": [
+        	{"type": "rotate", "axis": "Y", "value": "roll", "ratio": -50, "min": -0.1},
+        	{"type": "rotate", "axis": "X", "value": "roll", "ratio": 30, "min": -0.1, "frame": "parent"},
+        	        	
+        	{"type": "rotate", "axis": "Y", "value": "pitch", "ratio": -50, "min": -0.1}        	
+        ]
+    }, 
+    
+    {
+        "name": "forearmright",
+        "type": "frame",
+        "parent": "armright",
+        "model": "forearmright.glb",
+		"position": [0.15, 0.1, -0.11],
+		"rotation": [20, -20, 0],		
+        "animations": [
+			{"type": "rotate", "axis": "Y", "value": "roll", "ratio": 80, "min": -0.1, "max": 0.5},
+			{"type": "rotate", "axis": "Y", "value": "roll", "ratio": -150, "min": 0.5, "preoffset": -0.5},
+			
+			{"type": "rotate", "axis": "Y", "value": "pitch", "ratio": -120, "min": 0.5, "preoffset": -0.5}	
+        ]
+    },     
+    
+    {
+        "name": "armleft",
+        "type": "frame",
+        "parent": "pilot",
+        "model": "armleft.glb",
+		"position": [-0.15, -0.17, 0.28],
+		"rotation": [0, -40, -30],			
+        "animations": [
+        	{"type": "rotate", "axis": "Y", "value": "roll", "ratio": -50, "max": 0.1},
+        	        	
+        	{"type": "rotate", "axis": "Y", "value": "pitch", "ratio": 50, "min": -0.1} 
+        ]
+    }, 
+    
+    {
+        "name": "forearmleft",
+        "type": "frame",
+        "parent": "armleft",
+        "model": "forearmleft.glb",
+		"position": [-0.12, 0.1, -0.11],
+		"rotation": [20, 20, 0],		
+        "animations": [
+			{"type": "rotate", "axis": "Y", "value": "roll", "ratio": 80, "max": 0.1, "min": -0.5},
+			{"type": "rotate", "axis": "Y", "value": "roll", "ratio": -150, "max": -0.5, "preoffset": 0.5},
+			
+			{"type": "rotate", "axis": "Y", "value": "pitch", "ratio": 120, "min": 0.5, "preoffset": -0.5}	
+        ]
+    }
+    
+    ],
+	
+    // contacts
+    "contactProperties": {
+        "frame": {
+        	"frictionCoef": 1,
+        	"dynamicFriction": 0.01,
+        	
+            "damping": 1
+        },
+	    "canopy": {
+        	"frictionCoef": 2,
+        	"dynamicFriction": 0.01,
+        	
+            "damping": 0.5
+        }
+    },
+    
+    "soundSet": "player",
+    
+    "sounds": [
+    	{
+    		id: "wind1",
+    		file: "sounds/wind/wind1.ogg",
+    		effects: {"volume": {"value": "kias", "ramp": [0, 20, 30, 40]}}
+    	}, 
+    	{
+    		id: "wind2",
+    		file: "sounds/wind/wind2.ogg",
+    		effects: {"volume": {"value": "kias", "ramp": [20, 30, 40, 50]}}
+    	}, 
+    	{
+    		id: "wind3",
+    		file: "sounds/wind/wind3.ogg",
+    		effects: {"volume": {"value": "kias", "ramp": [20, 40, 50, 100]}}
+    	},
+    	{   
+    		id: "vario",
+    		cut: [-1, -1], // no cut at all
+    		lowLatency: true,
+    		file: "sounds/vario/blip.ogg",
+    		effects: {
+    			"stop": {"value": "climbrate", "between": [-250, 0]},
+    			"pitch": {"value": "climbrate", "offset": 1.5, "ratio": 0.001, "min": 0}
+			}
+	  	}
+    ],
+    
+	"instruments": {
+		"airspeed": "",	
+		"altitude": "",
+		"vario": "",
+		"compass": ""
+	},    
+    
+    "cameras": {
+        "follow": {
+        	"distance": 25, // follow distance
+        	"lookAtHeight": 3
+    	},
+        "cockpit": {
+        	"position": [0, 0, 0.47],
+        	"orientation": [0, 0, 0]
+        }
+    },    
+
+    "shadowBox": [6.5, 6]
+}]
