@@ -1,0 +1,335 @@
+[{
+    "mass": 700,
+    "dragFactor": 0.6,
+    "com": [0, 0, 0],
+    "zeroRPMAltitude": 23000,
+    "minRPM": 1000,
+    "maxRPM": 6000,
+    "driveRatio": 0.25,
+    "engineInertia": 0.4,
+    "startupTime": 10,
+
+    "startAltitude": -1.41,
+    "minimumSpeed": 0,
+	   
+	  "instruments": {
+      "airspeed": {
+        "cockpit": {
+          "position": [-0.05, 1.32, 0.01],
+          "scale": 1.1
+        }
+      },
+      "attitude": {
+          "cockpit": {
+              "position": [-0.05, 1.32, -0.08],
+              "scale": 1.1
+          }
+      },
+      "altitude": {
+        "cockpit": {
+          "position": [0.035, 1.32, 0.01],
+          "scale": 1.1
+        }
+      },
+      "compass": {
+          "cockpit": {
+              "position": [-0.05, 1.32, -0.17],
+              "scale": 1.1
+          }
+      },
+      "vario": {
+        "cockpit": {
+          "position": [0.035, 1.32, -0.08],
+          "scale": 1.1
+        }
+      },
+      "rpm": {
+       "cockpit": {
+         "position": [0.035, 1.32, -0.17],
+         "scale": 1.6
+        }
+      }
+    },
+    
+    "parts": [
+    
+
+	{
+        "name": "body",
+        "type": "airfoil",
+		"model": "body.glb",
+		"position": [0, 0, 0],		
+        "area": 1,
+        "forceDirection": "X",
+        "buoyancy": 20000,
+        "points": {
+			"forceSourcePoint": [0, 0, 0]
+		},
+        "collisionPoints": [	
+			[0, 1.11, 0.4],
+			[0, -4.40, 0],
+			[0, 0, 1.02]
+		]
+    },
+
+    {
+        "comment": "// gear pads are in two parts in order to implement suspension only the front parts animates the models",
+        "name": "gearrightfront",
+        "type": "pad",
+        "parent": "body",
+        "model": "gearright.glb",
+        "position": [0.35, 0, -1],
+        "rotation": [0, 0, 0],
+        "collisionPoints": [
+            [0.70, 1.74, -0.40]
+        ],
+        "suspension": {
+            "motion": "rotation",
+            "stiffness": 25,
+            "damping": 2
+        }
+    },
+
+    {
+        "name": "gearright",
+        "type": "pad",
+        "parent": "body",
+        "position": [0.35, 0, -1],
+        "rotation": [0, 0, 0],
+        "collisionPoints": [
+            [0.70, -0.45, -0.40]
+        ],
+        "suspension": {
+            "motion": "rotation",
+            "stiffness": 25,
+            "damping": 2
+        }
+    },
+
+    {
+        "name": "gearleftfront",
+        "type": "pad",
+        "parent": "body",
+        "model": "gearleft.glb",
+        "position": [-0.35, 0, -1],
+        "rotation": [0, 0, 0],
+        "collisionPoints": [
+            [-0.70, 1.74, -0.40]
+        ],
+        "suspension": {
+            "motion": "rotation",
+            "stiffness": 25,
+            "damping": 2
+        }
+    },
+
+    {
+        "name": "gearleft",
+        "type": "pad",
+        "parent": "body",
+        "position": [-0.35, 0, -1],
+        "rotation": [0, 0, 0],
+        "collisionPoints": [
+            [-0.70, -0.45, -0.40]
+        ],
+        "suspension": {
+            "motion": "rotation",
+            "stiffness": 25,
+            "damping": 2
+        }
+    },
+
+    {
+        "name": "rotorModel",
+        "type": "frame",
+		"model": "rotor.glb",
+       	"position": [0, 0, 1.02],
+        "animations": [
+			{"type": "rotate", "axis": "Z", "value": "prop", "ratio": -1}		
+        ],
+		"collisionPoints": [
+			[0, -3.64, 0],
+			[-3.08, 1.86, 0],
+			[3.08, 1.86, 0]
+		]
+    },
+
+    {
+        "comment": "// Rotor Airfoil (4 sections with dihedral)",
+        "name": "rotorAirfoilFront",
+        "type": "airfoil",
+        "area": 1,
+        "position": [0, 2, 1.02],
+        "rotation": [-3, 0, 0],
+		"forceDirection": "Z",
+        "points": {
+        	"forceSourcePoint": [0, 0, 0]
+        }
+    },
+    {
+        "name": "rotorAirfoilRight",
+        "type": "airfoil",
+        "area": 1,
+        "position": [2, 0, 1.02],
+        "rotation": [0, 3, 0],
+        "forceDirection": "Z",
+        "points": {
+            "forceSourcePoint": [0, 0, 0]
+        }
+    },
+    {
+        "name": "rotorAirfoilBack",
+        "type": "airfoil",
+        "area": 1,
+        "position": [0, -2, 1.02],
+        "rotation": [3, 0, 0],
+        "forceDirection": "Z",
+        "points": {
+            "forceSourcePoint": [0, 0, 0]
+        }
+    },
+    {
+        "name": "rotorAirfoilLeft",
+        "type": "airfoil",
+        "area": 1,
+        "position": [-2, 0, 1.02],
+        "rotation": [0, -3, 0],
+        "forceDirection": "Z",
+        "points": {
+            "forceSourcePoint": [0, 0, 0]
+        }
+    },
+
+    {
+        "name": "rotor",
+        "type": "engine",
+        "position": [0, 0, 1.02],
+        "thrust": 6000,
+        "forceDirection": "Z",
+        "points": {
+            "forceSourcePoint": [0, 0, 0]
+        },
+        "animations": [
+            {"type": "rotate", "axis": "X", "value": "pitch", "ratio": -50},
+            {"type": "rotate", "axis": "Y", "value": "roll", "ratio": -50},
+
+            {"type": "throttle", "value": "throttle", "ratio": 0.2, "offset": 0.6},
+            {"type": "pitch", "value": "throttle", "ratio": 1.3, "offset": 0.5}
+        ]
+    },
+
+    {
+        "name": "tailVerticalAirfoil",
+        "type": "airfoil",
+		"position": [0, -4.40, 0],
+        "area": 2,
+        "forceDirection": "X",
+        "points": {
+        	"forceSourcePoint": [0, 0, 0]
+        }
+    },
+
+    {
+        "name": "tailHorizontalAirfoil",
+        "type": "airfoil",
+        "position": [0, -4.40, 0],
+        "area": 2,
+        "forceDirection": "Z",
+        "points": {
+            "forceSourcePoint": [0, 0, 0]
+        }
+    },
+
+    {
+        "name": "tailrotor",
+        "model": "tailrotor.glb",
+        "type": "engine",
+        "position": [0, -4.18, 0],
+        "thrust": -2000,
+        "forceDirection": "X",
+        "points": {
+            "forceSourcePoint": [0, 0, 0]
+        },
+        "animations": [
+            {"type": "rotate", "axis": "X", "value": "prop", "ratio": -1},
+            {"type": "throttle", "value": "throttle"},
+            {"type": "pitch", "value": "yaw"}
+        ]
+    },
+
+    {
+        "name": "strobe",
+        "light": "white",
+        "animations": [
+            {"type": "show", "value": "strobe"}
+        ],
+        "position": [0, -2.1, 0.1]
+    }
+    
+    ],
+	
+
+    "contactProperties": {
+        "pad": {
+        	"frictionCoef": 0.5,
+        	"dynamicFriction": 0.005,
+        	
+            "damping": 0.8
+        },
+        "frame": {
+        	"frictionCoef": 2,
+        	"dynamicFriction": 0.01,
+        	
+            "damping": 1
+        },
+	    "airfoil": {
+        	"frictionCoef": 2,
+        	"dynamicFriction": 0.01,
+        	
+            "damping": 1
+        }
+    },
+
+    "soundSet": "player",
+    
+    "sounds": [
+    	{
+    		"id": "rpm1",
+    		"file": "sounds/hughes/rpm1.ogg",
+    		"effects": {"volume": {"value": "rpm", "ramp": [300, 1000, 4500, 5500]},
+    			"pitch": {"value": "rpm", "ramp": [0, 10000, 10000, 10000], "ratio": 1, "offset": 1}}
+    	}, 
+    	{
+    		"id": "rpm2",
+    		"file": "sounds/hughes/rpm2.ogg",
+    		"effects": {"volume": {"value": "rpm", "ramp": [1000, 4500, 5500, 6500]},
+    			"pitch": {"value": "rpm", "ramp": [0, 10000, 10000, 10000], "ratio": 1, "offset": 1}}
+    	}, 
+    	{
+    		"id": "rpm3",
+    		"file": "sounds/hughes/rpm3.ogg",
+    		"effects": {"volume": {"value": "rpm", "ramp": [4500, 5500, 10000, 10000]},
+    			"pitch": {"value": "rpm", "ramp": [0, 10000, 10000, 10000], "ratio": 1, "offset": 1}}
+    	},
+    	{
+    		"id": "startup",
+    		"file": "sounds/hughes/startup.ogg"
+    	},
+    	{
+    		"id": "shutdown",
+    		"file": "sounds/hughes/shutdown.ogg"
+    	}    	
+    ],
+    
+    "cameras": {
+        "follow": {
+        	"distance": 15
+    	},
+        "cockpit": {
+        	"position": [-0.30, 0.2, 0.2],
+        	"orientation": [0, 0, 0]
+        }
+    },
+
+    "shadowBox": [4.6, 4.5]
+}]

@@ -1,0 +1,85 @@
+[{
+
+    "parts": [
+        {
+            "name": "cockpit",
+            "model": "cockpit.glb",
+            "parent": "root",
+            "type": "frame",
+            "position": [0, 0, 0],
+            "animations": [
+                {"type": "hide", "value": "view", "notEq": "cockpit"}
+            ]
+        },
+
+        {
+            "name": "3d-ias",
+            "include": "3d-ias",
+            "parent": "cockpit",
+            "type": "none",
+            "position": [-0.15, 1.49, 0.004],
+            "rotation": [0, 0, 0],
+            "scale": [1.1, 1.1, 1.1]
+        },
+        {
+            "name": "3d-altimeter",
+            "include": "3d-altimeter",
+            "parent": "cockpit",
+            "type": "none",
+            "position": [0.16, 1.49, 0.003],
+            "rotation": [0, 0, 0],
+            "scale": [1.1, 1.1, 1.1]
+        },
+        {
+            "name": "3d-compass",
+            "include": "3d-compass",
+            "parent": "cockpit",
+            "type": "none",
+            "position": [-0.072, 1.49, 0.102],
+            "rotation": [0, 0, 0],
+            "scale": [0.9, 0.9, 0.9]
+        },
+
+        {
+            "name": "3d-vario",
+            "include": "3d-vario",
+            "parent": "cockpit",
+            "type": "none",
+            "position": [-0.048, 1.49, 0.004],
+            "rotation": [0, 0, 0],
+            "scale": [1.1, 1.1, 1.1]
+        },
+
+        // cockpit
+        {
+            "name": "stick",
+            "model": "stick.glb",
+            "position": [0, 1.3, -0.15],
+            "rotation": [0, 0, 0],
+            "animations": [
+                {"type": "rotate", "axis": "X", "value": "pitch", "ratio": -15},
+                {"type": "rotate", "axis": "Y", "value": "roll", "ratio": -15}
+            ]
+        },
+
+        {
+            "name": "spoilerlever",
+            "model": "spoilerlever.glb",
+            "position": [0.222, 1.4, -0.2],
+            "rotation": [0, 0, 0],
+            "animations": [
+                {"type": "translate", "axis": [0, 1, 0], "value": "airbrakesPosition", "ratio": -0.2}
+            ]
+        },
+
+        {
+            "name": "gearlever",
+            "model": "gearlever.glb",
+            "position": [-0.225, 1.4, -0.2],
+            "rotation": [0, 0, 0],
+            "animations": [
+                {"type": "translate", "axis": [0, 1, 0], "value": "gearPosition", "ratio": -0.2}
+            ]
+        }
+    ]
+}]
