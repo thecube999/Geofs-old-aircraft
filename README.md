@@ -1,0 +1,1 @@
+Please use this addon at https://legacy.geo-fs.com/geofs.php it is not designed for the standard GeoFS or 3.geo-fs. This add-on is for bringing back aircraft removed from Geofs. It uses parts taken from the Web Archive or Geofs servers. This add-on was created with some AI.
