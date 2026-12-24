@@ -1,0 +1,258 @@
+[{
+
+  "parts": [
+    
+    {
+      "name": "cockpit",
+      "parent": "root",
+      "type": "frame",
+      "model": "cockpit.gltf",
+      "position": [0, 4.65, 0.4],
+      "doNotScalePosition": true,
+      "animations": [
+          {"type": "hide", "value": "view", "notEq": "cockpit"}
+      ] 
+    },
+    
+    {
+      "name": "sticks",
+      "parent": "cockpit",
+      "type": "frame",
+      "model": "sticks.glb",
+      "position": [0, 0.65, -0.2],
+      "animations": [
+        {"type": "rotate", "axis": "X", "value": "pitch", "ratio": -18, "offset": 5}
+      ]
+    }, 
+    
+    {
+      "name": "wheelLeft",
+      "parent": "sticks",
+      "type": "frame",
+      "model": "wheel.glb",
+      "position": [-0.365, 0, 0.705],
+      "animations": [
+        {"type": "rotate", "axis": "Y", "value": "roll", "ratio": -50}
+      ]
+    },
+    
+    {
+      "name": "wheelRight",
+      "parent": "sticks",
+      "type": "frame",
+      "model": "wheel.glb",
+      "position": [0.475, 0, 0.705],
+      "animations": [
+        {"type": "rotate", "axis": "Y", "value": "roll", "ratio": -50}
+      ]
+    },     
+    
+    {
+      "name": "throttle",
+      "parent": "cockpit",
+      "type": "frame",
+      "model": "throttle.glb",
+      "position": [0.037, 0.58, 0.38],
+      "animations": [
+        {"type": "rotate", "axis": "X", "value": "throttle", "ratio": 65, "min": 0.001}
+      ],
+      rotation: [-50, 0, 0]
+    },
+    
+    {
+      "name": "trim",
+      "parent": "cockpit",
+      "type": "frame",
+      "model": "trim.glb",
+      "position": [-0.37, 0.595, 0.36],
+      "animations": [
+        {"type": "rotate", "axis": "X", "value": "trim", "ratio": 6500}
+      ],
+      "rotation": [-50, 0, 0]
+    },    
+    
+    {
+      "name": "proppitch",
+      "parent": "cockpit",
+      "type": "frame",
+      "model": "proppitch.glb",
+      "position": [-0.018, 0.58, 0.38]
+    },
+    
+    {
+      "name": "airspeed-hand",
+      "parent": "cockpit",
+      "type": "frame",
+      "model": "airspeed-hand.gltf",
+      "position": [-0.33, 0.94, 0.50],
+      "scale" : [1, 1, 1],
+      "animations": [
+        {"type": "rotate",
+         "axis": "Y",
+         "value": function() {
+            var kias = geofs.aircraft.instance.animationValue['kias'];
+            if (kias < 80) {
+                return kias * 1.125;
+            }
+            else if (kias < 180) {
+                return 90 + (kias - 80) * 1.8;
+            }
+            else {
+                return 270 + (kias - 180);
+            }
+         },
+         "offset": 0,
+         "ratio": -1,
+         "min": 0}
+      ]
+    },
+    
+    {
+      "name": "slip-ball",
+      "parent": "cockpit",
+      "type": "frame",
+      "model": "slip-ball.gltf",
+      "position": [-0.469, 0.941, 0.698],
+      "scale" : [1, 1, 1],
+      "animations": [
+        {"type": "rotate",
+         "axis": "Y",
+         "value": "accX",
+         "ratio": -2,
+         "fmin": -16,
+         "fmax": 16}
+      ]
+    },
+    
+    {
+      "name": "turn-coordinator",
+      "parent": "cockpit",
+      "type": "frame",
+      "model": "bank-angle-hand.gltf",
+      "position": [-0.469, 0.94, 0.612],
+      "scale" : [1, 1, 1],
+      "animations": [
+        {"type": "rotate",
+         "axis": "Y",
+         "value": "turnrate",
+         "ratio": -0.11,
+         "fmin": -30,
+         "fmax": 30}
+      ]
+    },    
+    
+    {
+      "name": "rpm-hand1",
+      "parent": "cockpit",
+      "type": "frame",
+      "model": "rpm-hand.gltf",
+      "position": [-0.066, 0.94, 0.503],
+      "scale" : [1, 1, 1],
+      "animations": [
+        {"type": "rotate",
+         "axis": "Y",
+         "value": "rpm",
+         "offset": 180,
+         "ratio": -0.03}
+      ]
+    },
+    
+    {
+      "name": "rpm-hand2",
+      "parent": "cockpit",
+      "type": "frame",
+      "model": "rpm-hand.gltf",
+      "position": [0.014, 0.94, 0.503],
+      "scale" : [1, 1, 1],
+      "animations": [
+        {"type": "rotate",
+         "axis": "Y",
+         "value": "rpm",
+         "offset": 180,
+         "ratio": -0.03}
+      ]
+    },
+    
+    {
+      "name": "altitude-hand-hundred",
+      "parent": "cockpit",
+      "type": "frame",
+      "model": "altitude-hand-hundred.gltf",
+      "position": [-0.329, 0.94, 0.612],
+      "scale" : [1, 1, 1],
+      "animations": [
+        {"type": "rotate",
+         "axis": "Y",
+         "value": "altitude",
+         "ratio": -0.36}
+      ]
+    },
+    
+    {
+      "name": "altitude-hand-thousand",
+      "parent": "cockpit",
+      "type": "frame",
+      "model": "altitude-hand-thousand.gltf",
+      "position": [-0.329, 0.941, 0.612],
+      "scale" : [1, 1, 1],
+      "animations": [
+        {"type": "rotate",
+         "axis": "Y",
+         "value": "altitude",
+         "ratio": -0.036}
+      ]
+    },
+    
+    {
+      "name": "altitude-hand-tenthousand",
+      "parent": "cockpit",
+      "type": "frame",
+      "model": "altitude-hand-tenthousand.gltf",
+      "position": [-0.329, 0.942, 0.612],
+      "scale" : [1, 1, 1],
+      "animations": [
+        {"type": "rotate",
+         "axis": "Y",
+         "value": "altitude",
+         "ratio": -0.0036}
+      ]
+    },
+    
+    {
+      "name": "climb-rate-hand",
+      "parent": "cockpit",
+      "type": "frame",
+      "model": "climb-rate-hand.gltf",
+      "position": [-0.185, 0.94, 0.546],
+      "scale" : [1, 1, 1],
+      "animations": [
+        {"type": "rotate",
+         "axis": "Y",
+         "value": function() {
+            var climbrate = geofs.aircraft.instance.animationValue['climbrate'];
+            var value = Math.abs(climbrate / 6000);
+            var sign = Math.sign(climbrate);
+            return sign * (0 - Math.pow(value, 0.8));
+         },
+         "offset": 90,
+         "min": -1,
+         "max": 1,
+         "ratio": 170}
+      ]
+    },
+    
+    {
+      "name": "compass",
+      "parent": "cockpit",
+      "type": "frame",
+      "model": "compass.glb",
+      "position": [0.02, 0.85, 0.85],
+      "scale" : [1.6, 1.6, 1.4],
+      "animations": [
+        {"type": "rotate", "axis": "Z", "value": 'heading360', "ratio": -1, "offset": 180},
+        {"type": "rotate", "axis": "X", "value": 'atilt', "ratio": -1, min: -20, max: 20},
+        {"type": "rotate", "axis": "Y", "value": 'aroll', "ratio": -1, min: -20, max: 20}
+      ]
+    }
+  ]
+}]
