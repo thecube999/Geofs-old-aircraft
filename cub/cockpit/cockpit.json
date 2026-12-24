@@ -1,0 +1,142 @@
+[{
+
+    "parts": [
+        {
+            "name": "cockpit",
+            "model": "cockpit.glb",
+            "parent": "root",
+            "type": "frame",
+            "position": [0, 0, 0],
+            "animations": [
+                {"type": "hide", "value": "view", "notEq": "cockpit"}
+            ]
+        },
+
+        {
+            "name": "3d-ias",
+            "include": "3d-ias",
+            "parent": "cockpit",
+            "type": "none",
+            "position": [-0.235, 0.79, 0.45],
+            "rotation": [9, 0, 0],
+            "scale": [1.1, 1.1, 1.1]
+        },
+        {
+            "name": "3d-altimeter",
+            "include": "3d-altimeter",
+            "parent": "cockpit",
+            "type": "none",
+            "position": [-0.13, 0.79, 0.45],
+            "rotation": [9, 0, 0],
+            "scale": [1.1, 1.1, 1.1]
+        },
+        {
+            "name": "3d-attitude",
+            "include": "3d-attitude",
+            "parent": "cockpit",
+            "type": "none",
+            "position": [0.005, 0.79, 0.45],
+            "rotation": [9, 0, 0],
+            "scale": [1.1, 1.1, 1.1]
+        },
+        {
+            "name": "3d-compass",
+            "include": "3d-compass",
+            "parent": "cockpit",
+            "type": "none",
+            "position": [0.24, 0.79, 0.45],
+            "rotation": [9, 0, 0],
+            "scale": [0.9, 0.9, 0.9]
+        },
+
+        {
+            "name": "3d-vario",
+            "include": "3d-vario",
+            "parent": "cockpit",
+            "type": "none",
+            "position": [0.095, 0.79, 0.45],
+            "rotation": [9, 0, 0],
+            "scale": [0.9, 0.9, 0.9]
+        },
+
+        {
+            "name": "3d-rpm",
+            "include": "3d-rpm",
+            "parent": "cockpit",
+            "type": "none",
+            "position": [0.165, 0.79, 0.45],
+            "rotation": [9, 0, 0],
+            "scale": [0.8, 0.8, 0.8]
+        },
+
+        {
+            "name": "throttlelever-front",
+            "model": "throttlelever.glb",
+            "parent": "cockpit",
+            "position": [-0.34, 0.64, 0.375],
+            "animations": [
+                {"type": "rotate", "axis": "X", "value": "throttle", "ratio": 50, "offset": -25}
+            ]
+        },
+        {
+            "name": "throttlelever-back",
+            "model": "throttlelever.glb",
+            "parent": "cockpit",
+            "position": [-0.34, -0.055, 0.375],
+            "animations": [
+                {"type": "rotate", "axis": "X", "value": "throttle", "ratio": 50, "offset": -25}
+            ]
+        },
+        {
+            "name": "stick-back",
+            "model": "stick.glb",
+            "parent": "cockpit",
+            "position": [-0, -0.05, -0.08],
+            "animations": [
+                {"type": "rotate", "axis": "X", "value": "pitch", "ratio": -20},
+                {"type": "rotate", "axis": "Y", "value": "roll", "ratio": -20}
+            ]
+        },
+        {
+            "name": "propcockpit",
+            "model": "../prop.glb",
+            "parent": "cockpit",
+            "position": [0, 1.89, 0.39],
+            "animations": [
+                {"type": "rotate", "axis": "Y", "value": "prop", "ratio": -1},
+                {"type": "hide", "value": "rpm", "threshold": 700}
+            ]
+        },
+        {
+            "name": "propblurcockpit",
+            "scale": [1.8, 1.8, 1.8],
+            "parent": "cockpit",
+            "model": "../propblur.glb",
+            "position": [0, 1.91, 0.37],
+            "animations": [
+                {"type": "rotate", "axis": "Y", "value": "prop", "ratio": -1},
+                {"type": "show", "value": "rpm", "threshold": 700}
+            ]
+        },
+        {
+            "name": "aileronleftcockpit",
+            "parent": "cockpit",
+            "model": "../aileronleft.glb",
+            "position": [-2.03, -0.655, 0.92],
+            "rotation": [0, -1.2, 0],
+            "animations": [
+                {"type": "rotate", "axis": "X", "value": "roll", "ratio": -30}
+            ]
+        },
+        {
+            "name": "aileronrightcockpit",
+            "parent": "cockpit",
+            "model": "../aileronright.glb",
+            "position": [2.03, -0.655, 0.92],
+            "rotation": [0, 1.2, 0],
+            "animations": [
+                {"type": "rotate", "axis": "X", "value": "roll", "ratio": 30}
+            ]
+        }
+    ]
+}]
