@@ -5,7 +5,7 @@
     "16": { name: "Douglas DC-3", dir: "dc3", archivo: "aircraft.json", img: "dc3.png" },
     "17": { name: "McDonnell Douglas MD-11", dir: "md11", img: "md11.png" },
     "18": { name: "Sukhoi Su-35", dir: "su35", img: "su35.png" },
-    "19": { name: "Airbus A380", dir: "a380", img: "a380.png" },
+    "19": { name: "Airbus A380", dir: "a380", img: "a380.png" },                        "20": { name: "Concorde", dir: "concorde", img: "concorde.png" },
     "21": { name: "Zlin Z-50", oficial: true, img: "zlin.png" },
     "22": { name: "Cessna 152", dir: "cessna152", r: "cessna", img: "c152.png" },
     "26": { name: "Antonov An-140", dir: "an140", r: "AN140", img: "an140.png" },
