@@ -1,4 +1,4 @@
-([{
+[{
 
     // rotation= [axis, "direction", "value", "ratio"]
     // axis: 0=pitch, 1=roll, 2=yaw
@@ -42,7 +42,7 @@
 		"gear": ""
 	},
 	
-    "parts":[{"name":"cockpit","parent":"root","type":"frame","model":"cockpit.glb","position":[0,26,-1.3],"scale":[2,2,2],"animations":[{"type":"hide","value":"view","notEq":"cockpit"}]},
+    "parts": [
     
 	// body	
 	{
@@ -669,4 +669,4 @@
     },
 
     "shadowBox": [34, 34]
-}])
+}]
