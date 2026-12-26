@@ -1,0 +1,271 @@
+[{
+
+    // rotation= [axis, "direction", "value", "ratio"]
+    // axis: 0=pitch, 1=roll, 2=yaw
+    // directions: right, dir, up, left, back, down
+    
+    // Mechanical properties
+    "mass": 140, // kg
+    "dragFactor": 0.4,
+    
+	"com": [0, -0.2, 0],
+	
+    // engines general
+    "zeroRPMAltitude": 24000, // 11500 feet operating ceiling
+    "minRPM": 1000,
+    "maxRPM": 6000,
+    "driveRatio": 0.25,
+    "engineInertia": 1,
+    
+    "startAltitude": 0.8, //0.8
+	"startTilt": 5,
+    "minimumSpeed": 35,
+	
+    "parts": [
+    
+	// body	
+	{
+        "name": "body",
+        "type": "frame",
+		"model": "body.glb",
+		"position": [0, 0, 0],		
+		// collision points
+        "collisionPoints": [
+			[0, 0.4, 1.10], // roof					
+			[0, -3.3, 1.5], // vertical stab top	
+			[-5.5, 0, 1.14], // left wingtip
+			[5.5, 0, 1.14], // right wingtip
+			[0, -3.23, 0.27], // tail
+			[0, 1, -0.54] // skid
+		]
+    },
+	
+	 // airfoils
+	 
+	 // Left wing	
+    {
+        "name": "leftWing",
+        "type": "airfoil",
+		"area": 8,
+       	"position": null,
+		"rotation": [-3, 0, 0],
+        "forceDirection": "Z", //z
+		"points": {
+			"forceSourcePoint": [-2.5, 0.2, 1.14]
+		},
+		
+        "stalls": true
+    },
+	
+	// Right wing
+    {
+        "name": "rightWing",
+        "type": "airfoil",
+		"area": 8,		
+		"position": null,
+		"rotation": [-3, 0, 0],
+		"forceDirection": "Z", //z
+		"points": {	        
+	        "forceSourcePoint": [2.5, 0.2, 1.14]
+		},
+		
+        "stalls": true        
+    },
+	
+	// Vertical Stab
+    {
+        "name": "verticalStab",
+        "type": "airfoil",
+		"area": 1.1,
+		"position": null,
+		"rotation": [3, 0, 0],
+        "forceDirection": "X",
+		"points": {
+	        "forceSourcePoint": [0, -2.6, 0.6]
+		},
+		        
+        "stalls": true        
+    },	
+	
+	// Horinzontal Stab
+    {
+        "name": "horizontalStab",
+        "type": "airfoil",
+		"area": 1.1,
+		"position": null,
+		"rotation": [3, 0, 0],
+        "forceDirection": "Z", //z
+		"points": {
+	        "forceSourcePoint": [0, -2.7, 0.9]
+		},
+		        
+        "stalls": true        
+    },  		
+
+	// left aileron
+    {
+        "name": "leftaileron",
+        "type": "airfoil",
+		"model": "leftaileron.glb",
+		"area": 1, // 0.9
+		"position": [-2.47, -0.65, 1.055],
+		"rotation": [0, -1, 0],
+        "forceDirection": "Z", //z
+		"points": {
+	        "forceSourcePoint": [-1.3, -0.3, 0]
+		},
+        "animations": [
+        	{"type": "rotate", "axis": "X", "value": "roll", "ratio": -30}
+        ]
+    }, 
+	
+	// right aileron
+    {
+        "name": "rightaileron",
+        "type": "airfoil",
+		"model": "rightaileron.glb",
+		"area": 1, // 0.9
+		"position": [2.47, -0.65, 1.06],
+		"rotation": [0, 0.6, 0],
+        "forceDirection": "Z", //z
+		"points": {
+			"forceSourcePoint": [1.3, -0.3, 0]
+		},
+        "animations": [
+	        {"type": "rotate", "axis": "X", "value": "roll", "ratio": 30}
+	    ]
+    }, 
+	
+	// elevator
+    {
+        "name": "elevator",
+        "type": "airfoil",
+		"model": "elevator.glb",
+		"area": 1.1,
+		"position": [0, -2.89, 1.13],
+        "forceDirection": "Z", //z
+		"points": {
+			"forceSourcePoint": [0, -0.3, 0]
+		},
+        "animations": [
+        	{"type": "rotate", "axis": "X", "value": "pitch", "ratio": 30}
+        ],
+        "propwash": 0.01
+    },
+	
+	// rudder
+    {
+        "name": "rudder",
+        "type": "airfoil",
+		"model": "rudder.glb",
+		"area": 0.7,
+		"position": [0, -3.1, 0.35],
+		"forceDirection": "X", //x
+		"points": {
+			"forceSourcePoint": [0, -0.3, 0.6]
+		},
+        "animations": [
+        	{"type": "rotate", "axis": "Z", "value": "yaw", "ratio": -30}
+        ],
+        "propwash": 0.01
+    },
+
+    // Wheels
+    {
+        "name": "wheel",
+        "type": "wheel",
+        "position": [0, 0, 0],
+        "rotation": [0, 0, 0],
+        "collisionPoints": [
+			[0, 0, -0.7]
+		]
+    },
+    
+	// pilot head
+    {
+        "name": "head",
+		"model": "head.glb",
+		"position": [0, 0.13, -0.15],
+		"rotation": [0, 0, 0],
+        "animations": [
+        	{"type": "hide", "value": "view", "eq": "cockpit"}
+        ],
+        "propwash": 0.01
+    }    
+	
+    ],
+	
+    // contacts
+    "contactProperties": {
+        "wheel": {
+        	"frictionCoef": 2,
+        	"dynamicFriction": 0.01,
+        	"rollingFriction": 0.00001,
+
+            "damping": 1
+        },
+        "frame": {
+        	"frictionCoef": 2,
+        	"dynamicFriction": 0.01,
+        	
+            "damping": 1
+        },
+	    "airfoil": {
+        	"frictionCoef": 2,
+        	"dynamicFriction": 0.01,
+        	
+            "damping": 1
+        }
+    },
+    
+    "soundSet": "player",
+    
+    "sounds": [
+    	{
+    		id: "wind1",
+    		file: "sounds/wind/wind1.ogg",
+    		effects: {"volume": {"value": "kias", "ramp": [0, 40, 60, 70]}}
+    	}, 
+    	{
+    		id: "wind2",
+    		file: "sounds/wind/wind2.ogg",
+    		effects: {"volume": {"value": "kias", "ramp": [20, 50, 60, 80]}}
+    	}, 
+    	{
+    		id: "wind3",
+    		file: "sounds/wind/wind3.ogg",
+    		effects: {"volume": {"value": "kias", "ramp": [40, 60, 80, 200]}}
+    	},
+    	{   
+    		id: "vario",
+    		cut: [-1, -1], // no cut at all
+    		lowLatency: true,
+    		file: "sounds/vario/blip.ogg",
+    		effects: {
+    			"stop": {"value": "climbrate", "between": [-250, 0]},
+    			"pitch": {"value": "climbrate", "offset": 1.5, "ratio": 0.001, "min": 0}
+			}
+	  	}
+    ],
+    
+	"instruments": {
+		"airspeed": "",	
+		"altitude": "",
+		"attitude": "",
+		"vario": "",
+		"compass": ""
+	},    
+    
+    "cameras": {
+        "follow": {
+        	"distance": 20 // follow distance
+    	},
+        "cockpit": {
+        	"position": [0, 0, 0.47],
+        	"orientation": [0, 0, 0]
+        }
+    },
+    
+    "shadowURL": PAGE_PATH + "models/aircraft/goat/shadow.png",
+    "shadowBox": [6, 6]
+}]
