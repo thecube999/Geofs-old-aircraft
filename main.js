@@ -1,7 +1,8 @@
 (() => {
   const repo = "https://thecube999." + "github.io" + "/Geofs-old-aircraft/";
   const flota = {
-    "1":  { name: "Piper Cub", dir: "cub", archivo: "aircraft.json", img: "cub.png" },
+    "1":  { name: "Piper Cub", dir: "cub", archivo: "aircraft.json", img: "cub.png" },                     
+    "3":  { name: "Alphajet PAF", dir: "alphajet", archivo: "aircraft.json", img: "alphajet.png" },
     "16": { name: "Douglas DC-3", dir: "dc3", archivo: "aircraft.json", img: "dc3.png" },
     "17": { name: "McDonnell Douglas MD-11", dir: "md11", img: "md11.png" },
     "18": { name: "Sukhoi Su-35", dir: "su35", img: "su35.png" },
