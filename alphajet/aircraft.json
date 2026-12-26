@@ -1,0 +1,695 @@
+[{
+
+    // rotation= [axis, "direction", "value", "ratio"]
+    // axis: 0=pitch, 1=roll, 2=yaw
+    // directions: right, dir, up, left, back, down
+
+    // Mechanical properties
+    "mass": 5000, // kg
+    "tensorFactor": 0.07,
+    "dragFactor": 0.34,
+    "com": [0, 0.2, 0],
+
+    "gearTravelTime": 3, // seconds
+    "flapsTravelTime": 1, // seconds per degrees
+    "flapsSteps": 2,
+    "airbrakesTravelTime": 0.5, // seconds
+
+    // engines general
+    "zeroThrustAltitude": 60000, // feet
+    "minRPM": 1000,
+    "maxRPM": 10000,
+    "driveRatio": 0.25,
+    "engineInertia": 1,
+    "startupTime": 7,
+
+    "startAltitude": 1.7,
+	"startTilt": 0.5,
+    "minimumSpeed": 200,
+
+	"autopilot": true,
+    "motionSensitivity": 0.5,
+
+	"instruments": {
+		"airspeedJet": {
+        animations: [
+          {value: 'view', type: 'show', notEq: 'cockpit'}
+        ]
+      },
+		"altitude":{
+        animations: [
+          {value: 'view', type: 'show', notEq: 'cockpit'}
+        ]
+      },
+		"attitudeJet": {
+        animations: [
+          {value: 'view', type: 'show', notEq: 'cockpit'}
+        ]
+      },
+		"varioJet": {
+        animations: [
+          {value: 'view', type: 'show', notEq: 'cockpit'}
+        ]
+      },
+		"compass": {
+        animations: [
+          {value: 'view', type: 'show', notEq: 'cockpit'}
+        ]
+      },
+		"rpmJet": {
+        animations: [
+          {value: 'view', type: 'show', notEq: 'cockpit'}
+        ]
+      },
+		"spoilers": "",
+		"brakes": "",
+		"gear": "",
+		"flaps": "",
+        "hud": {
+        overlay: {
+            url: PAGE_PATH + 'images/instruments/hud/frame.png',
+            size: {x: 400, y: 400},
+            anchor: {x: 200, y: 200},
+            position: {x: 0, y: 0},
+            drawOrder: 1,
+            rescale: true,
+            rescalePosition: true,
+            overlays: [{
+                animations: [{
+                    type: 'rotate',
+                    value: 'aroll',
+                    ratio: -1, // 360 degres
+                    min: -180,
+                    max: 180
+                },
+                    {
+                        type: 'translateY',
+                        value: 'atilt',
+                        ratio: -18.138, // 180 degres
+                        offset: 1905,
+                        min: -90,
+                        max: 90
+                    }
+                ],
+                url: PAGE_PATH + 'images/instruments/hud/attitude.png',
+                anchor: {x: 54, y: 100},
+                size: {x: 250, y: 420},
+                position: {x: 0, y: 0},
+                drawOrder: 0,
+                iconFrame: {x: 108, y: 200}
+            },
+                {
+                    animations: [
+                        {
+                            type: 'translateY',
+                            value: 'kias',
+                            ratio: 2.1,
+                            offset: 10,
+                            min: 0,
+                            max: 1200
+                        }
+                    ],
+                    url: PAGE_PATH + 'images/instruments/hud/kias.png',
+                    anchor: {x: 0, y: 100},
+                    size: {x: 80, y: null},
+                    position: {x: -210, y: 20},
+                    iconFrame: {x: 40, y: 160},
+                    drawOrder: 1
+                },
+                {
+                    animations: [
+                        {
+                            type: 'translateY',
+                            value: function() {
+                            return geofs.aircraft.instance.animationValue['altThousands'] = geofs.aircraft.instance.animationValue['altitude'] % 10000;
+                    },
+                        ratio: 0.2385,
+                        offset: 280,
+                        min: 0,
+                        max: 100000
+                        }
+                    ],
+                    url: PAGE_PATH + 'images/instruments/hud/altitude.png',
+                    anchor: {x: 0, y: 0},
+                    size: {x: 50, y: null},
+                    position: {x: 170, y: -150},
+                    iconFrame: {x: 32, y: 170},
+                    drawOrder: 1
+                },
+                {
+                    animations: [
+                        {
+                            type: 'translateY',
+                            value: 'altThousands',
+                            ratio: 0.238,
+                            offset: 95,
+                            min: 0,
+                            max: 100000
+                        },
+                        {
+                            type: 'translateX',
+                            value: function() {
+                            return Math.floor(geofs.aircraft.instance.animationValue['altitude'] % 100000 / 10000);
+                    },
+                        ratio: -22.7,
+                        min: 0,
+                        max: 100000
+                        }
+                    ],
+                    name: 'altten',
+                    url: PAGE_PATH + 'images/instruments/hud/altitudetens.png',
+                    anchor: {x: 0, y: 0},
+                    size: {x: 334, y: 200},
+                    position: {x: 155, y: -150},
+                    iconFrame: {x: 15, y: 170},
+                    drawOrder: 1
+                },
+                {
+                    animations: [
+                        {
+                            type: 'translateX',
+                            value: 'heading360',
+                            ratio: -2.64,
+                            offset: 12
+                        }
+                    ],
+                    url: PAGE_PATH + 'images/instruments/hud/compass.png',
+                    anchor: {x: 0, y: 0},
+                    size: {x: 2000, y: null},
+                    offset: {x: 0, y: -10},
+                    position: {x: -170, y: -270},
+                    iconFrame: {x: 200, y: 30},
+                    drawOrder: 1
+                },
+                {
+                    animations: [
+                        {
+                            type: 'translateY',
+                            value: function() {
+                            return Math.floor(geofs.aircraft.instance.animationValue['mach']);
+                    },
+                        ratio: 23,
+                        offset: 5
+                        }
+                    ],
+                    url: PAGE_PATH + 'images/instruments/hud/digits.png',
+                    anchor: {x: 0, y: 0},
+                    size: {x: 11, y: null},
+                    position: {x: -155, y: -202},
+                    iconFrame: {x: 11, y: 23},
+                    drawOrder: 2
+                },
+                {
+                    animations: [
+                        {
+                            type: 'translateY',
+                            value: function() {
+                            return Math.floor((geofs.aircraft.instance.animationValue['mach'] % 1).toPrecision(2) * 10);
+                    },
+                        ratio: 23,
+                        offset: 5
+                        }
+                    ],
+                    url: PAGE_PATH + 'images/instruments/hud/digits.png',
+                    anchor: {x: 0, y: 0},
+                    size: {x: 11, y: null},
+                    position: {x: -141, y: -202},
+                    iconFrame: {x: 11, y: 23},
+                    drawOrder: 2
+                },
+                {
+                    animations: [
+                        {
+                            type: 'translateY',
+                            value: function() {
+                            return Math.floor((geofs.aircraft.instance.animationValue['mach'] % 0.1).toPrecision(2) * 100);
+                    },
+                        ratio: 23,
+                        offset: 5
+                        }
+                    ],
+                    url: PAGE_PATH + 'images/instruments/hud/digits.png',
+                    anchor: {x: 0, y: 0},
+                    size: {x: 11, y: null},
+                    position: {x: -131, y: -202},
+                    iconFrame: {x: 11, y: 23},
+                    drawOrder: 2
+                }
+            ]
+        },
+        cockpit: {
+            position: [0, 10, 0],
+            scale: 8
+        },
+        animations: [
+            {value: 'view', type: 'show', eq: 'cockpit'}
+        ]
+    }
+	},
+
+    "parts": [
+
+	// body
+	{
+    "name": "body",
+    "type": "airfoil",
+		"model": "alphajet.glb",
+		"position": [0, 0, 0],
+	    "liftFactor": 25,
+	    "dragFactor": 0.2,
+	    "forceDirection": "X", //x
+		"points": {
+			"forceSourcePoint": [0, 0, 0]
+		},
+	    "collisionPoints": [
+			[0, 2.7, 0.5], // roof
+			[0, -6, 2.30], // vertical stab top
+			[-4.5, -2.6, -0.26], // left wingtip
+			[4.5, -2.6, -0.26], // right wingtip
+			[-2, -6.3, -0.4], // left stabtip
+			[2, -6.3, -0.4], // right stabtip
+			[0, 6, -1] // nose
+
+			// stand
+/*
+			,[-2, -9, -3],
+			[2, -9, -3],
+			[0, 9, -3]
+*/
+	  	]
+    },
+
+	 // airfoils
+
+	 // Left wing
+    {
+        "name": "leftWing",
+        "type": "airfoil",
+       	"position": null,
+        "area": 8.75,
+        "forceDirection": "Z", //z
+		"points": {
+			"forceSourcePoint": [-5.29, 0, 1.14]
+		},
+        "rotation": [-0.2, 0, 0],
+        "stalls": true
+    },
+
+	// Right wing
+    {
+        "name": "rightWing",
+        "type": "airfoil",
+		"position": null,
+        "area": 8.75,
+        "forceDirection": "Z", //z
+		"points": {
+	        "forceSourcePoint": [5.29, 0, 1.14]
+		},
+        "rotation": [-0.2, 0, 0],
+        "stalls": true
+    },
+
+	// Vertical Stab
+    {
+        "name": "verticalStab",
+        "type": "airfoil",
+		"position": null,
+        "liftFactor": 10,
+        "dragFactor": 2,
+        "forceDirection": "X", //x
+		"points": {
+	        "forceSourcePoint": [0, -5.2, 1]
+		},
+        "stalls": true
+    },
+
+	// left aileron
+    {
+        "name": "leftAileron",
+        "type": "airfoil",
+		"model": "leftAileron.glb",
+		"position": [-2.98, -2.04, -0.11],
+        "liftFactor": 15,
+        "dragFactor": 0.2,
+        "forceDirection": "Z", //z
+		"points": {
+        	"forceSourcePoint": [0, 0, 0]
+		},
+        "animations": [
+        	{"type": "rotate", "axis": "X", "value": "roll", "ratio": -30}
+        ],
+        "rotation": [0, 5.8, -18.3]
+    },
+
+	// right aileron
+    {
+        "name": "rightAileron",
+        "type": "airfoil",
+		"model": "rightAileron.glb",
+		"position": [2.98, -2.04, -0.11],
+        "liftFactor": 15,
+        "dragFactor": 0.2,
+        "forceDirection": "Z", //z
+		"points": {
+			"forceSourcePoint": [0, 0, 0]
+		},
+        "animations": [
+	        {"type": "rotate", "axis": "X", "value": "roll", "ratio": 30}
+	    ],
+	   	"rotation": [0, -5.8, 18.3]
+    },
+
+	// left flap
+    {
+        "name": "leftFlap",
+        "type": "airfoil",
+		"model": "leftFlap.glb",
+		"position": [-0.75, -1.4, 0.13],
+        "liftFactor": 9,
+        "dragFactor": 1,
+        "forceDirection": "Z", //z
+		"points": {
+			"forceSourcePoint": [0, 1, 0]
+		},
+        "animations": [
+	        {"type": "rotate", "axis": "X", "value": "flapsPosition", "ratio": -15}
+	    ],
+	   	"rotation": [0, 5.9, -18]
+    },
+
+	// right flap
+    {
+        "name": "rightFlap",
+        "type": "airfoil",
+		"model": "rightFlap.glb",
+		"position": [0.75, -1.4, 0.13],
+        "liftFactor": 9,
+        "dragFactor": 1,
+        "forceDirection": "Z", //z
+		"points": {
+			"forceSourcePoint": [0, 1, 0]
+		},
+        "animations": [
+	        {"type": "rotate", "axis": "X", "value": "flapsPosition", "ratio": -15}
+	    ],
+	   	"rotation": [0, -5.9, 18]
+    },
+
+	// left airbrake
+    {
+        "name": "airbrakeLeft",
+        "type": "airfoil",
+		"model": "airbrakeLeft.glb",
+		"position": [-0.325, -3.06, 0.08],
+        "liftFactor": 0,
+        "dragFactor": 0.5,
+        "forceDirection": "Z", //z
+		"points": {
+			"forceSourcePoint": [0, 0, 0]
+		},
+        "animations": [
+	        {"type": "rotate", "axis": "X", "value": "airbrakesPosition", "ratio": 60}
+	    ],
+	   	"rotation": [0, 56, 0]
+    },
+
+	// right airbrake
+    {
+        "name": "airbrakeRight",
+        "type": "airfoil",
+		"model": "airbrakeRight.glb",
+		"position": [0.335, -3.065, 0.065],
+        "liftFactor": 0,
+        "dragFactor": 0.5,
+        "forceDirection": "Z", //z
+		"points": {
+			"forceSourcePoint": [0, 0, 0]
+		},
+        "animations": [
+	        {"type": "rotate", "axis": "X", "value": "airbrakesPosition", "ratio": 60}
+	    ],
+	   	"rotation": [0, -56, 0]
+    },
+
+	// elevator
+    {
+        "name": "elevator",
+        "type": "airfoil",
+		"model": "elevator.glb",
+		"position": [0, -5, -0.1],
+        "liftFactor": 10,
+        "dragFactor": 0.2,
+        "forceDirection": "Z", //z
+		"points": {
+			"forceSourcePoint": [0, -0.5, 0]
+		},
+        "animations": [
+        	{"type": "rotate", "axis": "X", "value": "pitch", "ratio": 25}
+        ]
+    },
+
+	// rudder
+    {
+        "name": "rudder",
+        "type": "airfoil",
+		"model": "rudder.glb",
+		"position": [0, -5.10, 0.2],
+        "liftFactor": 10,
+        "dragFactor": 0.2,
+        "forceDirection": "X", //x
+		"points": {
+			"forceSourcePoint": [0, 0, 0]
+		},
+        "animations": [
+        	{"type": "rotate", "axis": "Z", "value": "yaw", "ratio": -30}
+        ],
+        "rotation": [-29, 0, 0]
+    },
+
+    // Leftwheels
+    {
+        "name": "mainGearLeft",
+        "type": "wheel",
+        "model": "mainGearRight.glb",
+        "position": [0.75, -0.55, -0.9],
+        "collisionPoints": [
+   			[0.7, -0.4, -0.9] // left wheel
+		],
+		"animations": [
+			{"type": "rotate", "axis": "X", "value": "gearPosition", "ratio": -90},
+        	{"type": "rotate", "frame": "parent", "axis": "Z", "value": "gearPosition", "ratio": -90},
+        	{"type": "hide", "value": "gearPosition", "threshold": 0.9}
+        ],
+        "suspension": {
+        	"stiffness": 80,
+        	"damping": 2
+        }
+    },
+
+    // right wheel
+    {
+        "name": "mainGearRight",
+        "type": "wheel",
+        "model": "mainGearLeft.glb",
+        "position": [-0.75, -0.55, -0.9],
+        "collisionPoints": [
+   			[-0.7, -0.4, -0.9]
+		],
+		"animations": [
+			{"type": "rotate", "axis": "X", "value": "gearPosition", "ratio": -90},
+        	{"type": "rotate", "frame": "parent", "axis": "Z", "value": "gearPosition", "ratio": 90},
+        	{"type": "hide", "value": "gearPosition", "threshold": 0.9}
+        ],
+        "suspension": {
+        	"stiffness": 80,
+        	"damping": 2
+        }
+    },
+
+    // front wheel
+    {
+        "name": "frontWheel",
+        "type": "wheel",
+        "model": "frontWheel.glb",
+        "position": [0, 4.25, -0.9],
+        "animations": [
+        	{"type": "rotate", "axis": "Z", "value": "yaw", "ratio": 30},
+        	{"type": "rotate", "frame": "parent", "axis": "X", "value": "gearPosition", "ratio": -110},
+        	{"type": "hide", "value": "gearPosition", "threshold": 0.9}
+        ],
+        "collisionPoints": [
+			[0.14, -0.45, -0.73]
+		],
+		"rotation": [-21.2, 0, 0],
+        "suspension": {
+        	"stiffness": 30,
+        	"damping": 2
+        }
+    },
+
+    // Simulate gear drag
+    {
+        "name": "geardrag",
+        "type": "airfoil",
+        "position": [0, 0, 0],
+        "liftFactor": 0,
+        "dragFactor": 0.3,
+        "forceDirection": "Z", //y
+		"points": {
+	        "forceSourcePoint": [0, 1, 0]
+		},
+        "animations": [
+        	{"type": "rotate", "frame": "parent", "axis": "X", "value": "gearPosition", "ratio": -90}
+        ],
+		"rotation": [90, 0, 0]
+    },
+
+	// Right engine
+	{
+		"name": "rightEngine",
+		"type": "engine",
+        "thrust": 20000, // 13240
+        "forceDirection": "Y", //y
+		"points": {
+	        "forceSourcePoint": [0.5, -3.2, -0.8]
+		}
+    },
+
+	// Left engine
+	{
+		"name": "leftEngine",
+		"type": "engine",
+        "thrust": 20000, // 13240
+        "forceDirection": "Y", //y
+		"points": {
+	        "forceSourcePoint": [-0.5, -3.2, -0.8]
+		}
+    },
+
+	// Right exhaust
+	{
+		"name": "rightExhaust",
+		"model": "exhaust.glb",
+		"scale": [0.3, 0, 0.3],
+        "position": [0.62, -3.2, -0.72],
+		"animations": [
+        	{"type": "scale", "axis": [0, 1, 0], "offset": 0.1, "value": "throttle", "ratio": 5},
+        	{"type": "translate", "axis": [0, 1, 0], "value": "random", "ratio": 1},
+        	{"type": "show", "value": "rpm", "threshold": 10}
+        ]
+    },
+
+	// Left exhaust
+	{
+		"name": "leftExhaust",
+		"model": "exhaust.glb",
+		"scale": [0.3, 0, 0.3],
+        "position": [-0.62, -3.2, -0.72],
+        "animations": [
+        	{"type": "scale", "axis": [0, 1, 0], "offset": 0.1, "value": "throttle", "ratio": 5},
+        	{"type": "translate", "axis": [0, 1, 0], "value": "random", "ratio": 1},
+        	{"type": "show", "value": "rpm", "threshold": 10}
+        ]
+    }
+
+    ],
+
+    // contacts
+    "contactProperties": {
+        "wheel": {
+        	"frictionCoef": 2,
+        	"dynamicFriction": 0.01,
+        	"rollingFriction": 0.00001,
+
+            "damping": 1
+        },
+        "frame": {
+        	"frictionCoef": 2,
+        	"dynamicFriction": 0.01,
+
+            "damping": 1
+        },
+	    "airfoil": {
+        	"frictionCoef": 2,
+        	"dynamicFriction": 0.01,
+
+            "damping": 1
+        }
+    },
+
+    "soundSet": "player",
+
+    "sounds": [
+    	{
+    		id: "rpm1",
+    		file: "sounds/jet/rpm1.ogg",
+    		effects: {
+    			"volume": {"value": "rpm", "ramp": [800, 950, 2500, 3500]},
+    			"pitch": {"value": "rpm", "ramp": [0, 10000, 10000, 10000], "ratio": 1, "offset": 1}
+			}
+    	},
+    	{
+    		id: "rpm2",
+    		file: "sounds/jet/rpm2.ogg",
+    		effects: {
+    			"volume": {"value": "rpm", "ramp": [1000, 2500, 4000, 5000]},
+    			"pitch": {"value": "rpm", "ramp": [0, 10000, 10000, 10000], "ratio": 1, "offset": 1}
+			}
+    	},
+    	{
+    		id: "rpm3",
+    		file: "sounds/jet/rpm3.ogg",
+    		effects: {
+    			"volume": {"value": "rpm", "ramp": [2500, 4000, 5500, 6000]},
+    			"pitch": {"value": "rpm", "ramp": [0, 10000, 10000, 10000], "ratio": 1, "offset": 1}
+			}
+    	},
+    	{
+    		id: "rpm4",
+    		file: "sounds/jet/rpm4.ogg",
+    		effects: {
+    			"volume": {"value": "rpm", "ramp": [4000, 5500, 10000, 10000]},
+    			"pitch": {"value": "rpm", "ramp": [0, 10000, 10000, 10000], "ratio": 1, "offset": 1}
+    		}
+    	},
+
+    	{
+    		id: "rolling",
+    		file: "sounds/tyres/rolling2.ogg",
+    		fadeDuration: 500,
+    		effects: {
+    			"volume": {"value": "rollingSpeed", "ramp": [0, 50, 1000, 1000]}
+    		}
+    	},
+
+    	{
+    		id: "touch",
+    		file: "sounds/tyres/touch1.ogg",
+    		effects: {
+    			"start": {"value": "maxAngularVRatio", "gt": 300}
+			}
+    	},
+
+    	{
+    		id: "startup",
+    		file: "sounds/jet/startup.ogg"
+    	},
+    	{
+    		id: "shutdown",
+    		file: "sounds/jet/shutdown.ogg"
+    	}
+    ],
+
+    "cameras": {
+        "follow": {
+        	"distance": 20 // follow distance
+    	},
+        "cockpit": {
+        	"position": [0, 2.8, 0.05], // body is scaled in cockpit view (cliping bug)
+        	"orientation": [0, 0, 0]
+        }
+    },
+
+    "shadowURL": PAGE_PATH + "models/aircraft/alphajet/shadow.png",
+    "shadowBox": [7.4, 7.5]
+}]
